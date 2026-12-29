@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Man Academy</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    h1 { color: #1a5276; }
+    .q { background: #f4f6f7; padding: 16px; border-radius: 8px; }
+    button { display: block; width: 100%; margin: 8px 0; padding: 10px; font-size: 16px; cursor: pointer; }
+    #result { margin-top: 12px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>One Man Academy</h1>
+  <p>বিসিএস ও সরকারি চাকরির MCQ প্র্যাকটিস</p>
+  <div class="q">
+    <p id="question"></p>
+    <div id="options"></div>
+    <p id="result"></p>
+    <button id="next">পরের প্রশ্ন</button>
+  </div>
+  <script>
+    const questions = [
+      { q: "বাংলাদেশের জাতীয় ফুল কোনটি?", o: ["শাপলা", "গোলাপ", "রজনীগন্ধা", "বেলি"], a: 0 },
+      { q: "বাংলাদেশের স্বাধীনতা দিবস কবে?", o: ["১৬
