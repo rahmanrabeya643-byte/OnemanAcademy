@@ -2,85 +2,152 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live MCQ - অনলাইন পরীক্ষা ও প্রস্তুতি</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ওয়ান ম্যান একাডেমি</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Arial, sans-serif; background: #f4f6f8; color: #222; }
-header { background: #1a5276; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-header h1 { font-size: 24px; }
-nav a { color: #fff; text-decoration: none; margin-left: 16px; font-size: 15px; }
-.hero { background: linear-gradient(135deg, #1a5276, #2e86c1); color: #fff; text-align: center; padding: 50px 20px; }
-.hero h2 { font-size: 28px; margin-bottom: 10px; }
-.hero p { margin-bottom: 20px; }
-.search { display: flex; max-width: 500px; margin: 0 auto; }
-.search input { flex: 1; padding: 12px; border: none; border-radius: 6px 0 0 6px; font-size: 16px; }
-.search button { padding: 12px 20px; border: none; background: #f39c12; color: #fff; font-size: 16px; border-radius: 0 6px 6px 0; cursor: pointer; }
-.container { max-width: 1000px; margin: 30px auto; padding: 0 16px; }
-.container h3 { margin-bottom: 14px; color: #1a5276; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-.card { background: #fff; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-.card .icon { font-size: 34px; }
-.card h4 { margin: 8px 0; }
-.card p { font-size: 13px; color: #666; margin-bottom: 12px; }
-.card a { display: inline-block; background: #1a5276; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; }
-.stats { display: flex; justify-content: space-around; background: #fff; padding: 20px; border-radius: 10px; margin-top: 30px; text-align: center; flex-wrap: wrap; gap: 10px; }
-.stats b { display: block; font-size: 26px; color: #f39c12; }
-footer { background: #17202a; color: #ccc; text-align: center; padding: 20px; margin-top: 40px; font-size: 14px; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans Bengali',Arial,sans-serif}
+body{background:#f4f8fb;color:#223}
+header{background:#fff;padding:14px 24px;box-shadow:0 1px 6px #0002;font-size:22px;font-weight:bold;color:#1b6ca8;cursor:pointer}
+.hero{background:linear-gradient(135deg,#1b6ca8,#3aa0c9);color:#fff;text-align:center;padding:50px 16px}
+.hero h1{font-size:28px;margin-bottom:10px}
+.hero p{margin-bottom:20px}
+.hero input{width:min(420px,80%);padding:12px;border:0;border-radius:6px 0 0 6px;font-size:16px}
+.hero button{padding:12px 18px;border:0;background:#f4a83a;color:#fff;border-radius:0 6px 6px 0;font-size:16px;cursor:pointer}
+section{max-width:1000px;margin:30px auto;padding:0 16px}
+h2{margin-bottom:16px;color:#1b6ca8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:#fff;border-radius:10px;padding:20px;text-align:center;box-shadow:0 2px 8px #0001}
+.card .ic{font-size:36px}
+.card h3{margin:8px 0 4px}
+.card small{color:#777;display:block;margin-bottom:12px}
+.btn{background:#1b6ca8;color:#fff;border:0;padding:8px 18px;border-radius:6px;cursor:pointer;font-size:15px}
+.btn:hover{background:#14507d}
+#quiz{display:none}
+.q{background:#fff;border-radius:10px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px #0001}
+.q p{font-weight:bold;margin-bottom:10px}
+.opt{display:block;padding:9px 12px;margin:6px 0;border:1px solid #ccd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6fb}
+.opt.sel{background:#d6ebf8;border-color:#1b6ca8}
+.opt.right{background:#c9f0cf;border-color:#2a9d3f}
+.opt.wrong{background:#f8d0d0;border-color:#c33}
+#result{font-size:20px;font-weight:bold;text-align:center;margin:16px 0;color:#1b6ca8}
+footer{text-align:center;padding:24px;color:#777}
 </style>
 </head>
 <body>
+<header onclick="goHome()">📘 ওয়ান ম্যান একাডেমি</header>
 
-<header>
-  <h1>Live MCQ</h1>
-  <nav>
-    <a href="#">হোম</a>
-    <a href="#cat">বিষয়</a>
-    <a href="#exam">লাইভ পরীক্ষা</a>
-    <a href="#">লগইন</a>
-  </nav>
-</header>
-
-<section class="hero">
-  <h2>প্রতিদিন প্র্যাকটিস করো, চাকরির প্রস্তুতি এগিয়ে রাখো</h2>
-  <p>বিসিএস, ব্যাংক, প্রাথমিক ও সরকারি চাকরির এমসিকিউ পরীক্ষা</p>
-  <div class="search">
-    <input type="text" placeholder="পরীক্ষা বা বিষয় খোঁজো...">
-    <button>খোঁজো</button>
+<div id="home">
+  <div class="hero">
+    <h1>প্রতিদিন প্র্যাকটিস করো, চাকরির প্রস্তুতি এগিয়ে রাখো</h1>
+    <p>বিসিএস ও সরকারি সকল প্রকার চাকরির পরীক্ষার সহজ সমাধান</p>
+    <input id="search" placeholder="পরীক্ষা বা বিষয় খোঁজো" oninput="filterCards()">
+    <button onclick="filterCards()">খোঁজো</button>
   </div>
+  <section>
+    <h2>বিষয়ভিত্তিক পরীক্ষা</h2>
+    <div class="grid" id="subjects"></div>
+  </section>
+  <section>
+    <h2>চাকরির পরীক্ষা</h2>
+    <div class="grid" id="jobs"></div>
+  </section>
+</div>
+
+<section id="quiz">
+  <h2 id="qtitle"></h2>
+  <div id="qlist"></div>
+  <div id="result"></div>
+  <button class="btn" id="submitBtn" onclick="submitQuiz()">জমা দাও</button>
+  <button class="btn" onclick="goHome()">হোমে ফিরে যাও</button>
 </section>
 
-<div class="container" id="cat">
-  <h3>বিষয়ভিত্তিক পরীক্ষা</h3>
-  <div class="grid">
-    <div class="card"><div class="icon">📘</div><h4>বাংলা</h4><p>ব্যাকরণ ও সাহিত্য</p><a href="#">শুরু করো</a></div>
-    <div class="card"><div class="icon">🔤</div><h4>ইংরেজি</h4><p>গ্রামার ও ভোকাবুলারি</p><a href="#">শুরু করো</a></div>
-    <div class="card"><div class="icon">➗</div><h4>গণিত</h4><p>পাটিগণিত ও বীজগণিত</p><a href="#">শুরু করো</a></div>
-    <div class="card"><div class="icon">🌍</div><h4>সাধারণ জ্ঞান</h4><p>বাংলাদেশ ও আন্তর্জাতিক</p><a href="#">শুরু করো</a></div>
-    <div class="card"><div class="icon">🔬</div><h4>বিজ্ঞান</h4><p>সাধারণ বিজ্ঞান</p><a href="#">শুরু করো</a></div>
-    <div class="card"><div class="icon">💻</div><h4>ICT</h4><p>কম্পিউটার ও প্রযুক্তি</p><a href="#">শুরু করো</a></div>
-  </div>
-</div>
+<footer>© ওয়ান ম্যান একাডেমি</footer>
 
-<div class="container" id="exam">
-  <h3>চাকরির পরীক্ষা</h3>
-  <div class="grid">
-    <div class="card"><div class="icon">🏛️</div><h4>বিসিএস</h4><p>প্রিলিমিনারি মডেল টেস্ট</p><a href="#">পরীক্ষা দাও</a></div>
-    <div class="card"><div class="icon">🏦</div><h4>ব্যাংক</h4><p>ব্যাংক নিয়োগ প্রস্তুতি</p><a href="#">পরীক্ষা দাও</a></div>
-    <div class="card"><div class="icon">🎓</div><h4>প্রাথমিক শিক্ষক</h4><p>সহকারী শিক্ষক নিয়োগ</p><a href="#">পরীক্ষা দাও</a></div>
-    <div class="card"><div class="icon">📝</div><h4>এনটিআরসিএ</h4><p>গণবিজ্ঞপ্তি প্রস্তুতি</p><a href="#">পরীক্ষা দাও</a></div>
-  </div>
+<script>
+// প্রশ্ন এখানে যোগ করবেন: {q:"প্রশ্ন", o:["ক","খ","গ","ঘ"], a:সঠিক_অপশনের_নম্বর (০ থেকে শুরু)}
+const DB = {
+ "বাংলা":[
+  {q:"বাংলা সাহিত্যের আদি নিদর্শন কোনটি?",o:["চর্যাপদ","শ্রীকৃষ্ণকীর্তন","মঙ্গলকাব্য","গীতাঞ্জলি"],a:0},
+  {q:"বাংলাদেশের জাতীয় কবি কে?",o:["রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল ইসলাম","জীবনানন্দ দাশ","সুকান্ত ভট্টাচার্য"],a:1},
+  {q:"'গীতাঞ্জলি' কার রচনা?",o:["নজরুল","মাইকেল মধুসূদন","রবীন্দ্রনাথ ঠাকুর","বঙ্কিমচন্দ্র"],a:2}],
+ "ইংরেজি":[
+  {q:"Synonym of 'Big' is -",o:["Small","Large","Tiny","Thin"],a:1},
+  {q:"Antonym of 'Happy' is -",o:["Glad","Joyful","Sad","Cheerful"],a:2},
+  {q:"She ___ to school every day.",o:["go","goes","going","gone"],a:1}],
+ "গণিত":[
+  {q:"১৫ + ২৭ = কত?",o:["৪০","৪১","৪২","৪৩"],a:2},
+  {q:"১০০ এর ২০% কত?",o:["১০","২০","৩০","৪০"],a:1},
+  {q:"৮ এর বর্গ কত?",o:["৬৪","৫৬","৭২","১৬"],a:0}],
+ "সাধারণ জ্ঞান":[
+  {q:"বাংলাদেশের রাজধানী কোনটি?",o:["চট্টগ্রাম","ঢাকা","সিলেট","খুলনা"],a:1},
+  {q:"বাংলাদেশের জাতীয় ফুল কোনটি?",o:["গোলাপ","শাপলা","জবা","বেলি"],a:1},
+  {q:"বাংলাদেশ স্বাধীন হয় কত সালে?",o:["১৯৪৭","১৯৫২","১৯৭১","১৯৭৫"],a:2}],
+ "বিজ্ঞান":[
+  {q:"পানির রাসায়নিক সংকেত কী?",o:["CO2","H2O","O2","NaCl"],a:1},
+  {q:"সূর্য কোন ধরনের বস্তু?",o:["গ্রহ","উপগ্রহ","নক্ষত্র","ধূমকেতু"],a:2},
+  {q:"মানবদেহে রক্ত পরিবহন করে কোনটি?",o:["ফুসফুস","হৃদপিণ্ড","যকৃৎ","কিডনি"],a:1}],
+ "ICT":[
+  {q:"CPU এর পূর্ণরূপ কী?",o:["Central Processing Unit","Control Program Unit","Central Program Utility","Computer Power Unit"],a:0},
+  {q:"কোনটি ইনপুট ডিভাইস?",o:["মনিটর","প্রিন্টার","কিবোর্ড","স্পিকার"],a:2},
+  {q:"WWW এর পূর্ণরূপ কী?",o:["World Wide Web","World Web Wire","Wide World Web","Web World Wide"],a:0}]
+};
+const ICONS={"বাংলা":"📖","ইংরেজি":"🔤","গণিত":"➗","সাধারণ জ্ঞান":"🌍","বিজ্ঞান":"🔬","ICT":"💻"};
+const JOBS=["বিসিএস","প্রাথমিক শিক্ষক","সরকারি চাকরি (সব বিষয়)"];
+let current=[];
 
-  <div class="stats">
-    <div><b>১০,০০০+</b>প্রশ্ন</div>
-    <div><b>৫০০+</b>পরীক্ষা</div>
-    <div><b>৫,০০০+</b>শিক্ষার্থী</div>
-  </div>
-</div>
-
-<footer>
-  © ২০২৬ Live MCQ | One Man Academy
-</footer>
-
+function render(){
+  document.getElementById("subjects").innerHTML=Object.keys(DB).map(s=>
+   `<div class="card"><div class="ic">${ICONS[s]}</div><h3>${s}</h3><small>${DB[s].length}টি প্রশ্ন</small><button class="btn" onclick="startSubject('${s}')">শুরু করো</button></div>`).join("");
+  document.getElementById("jobs").innerHTML=JOBS.map(j=>
+   `<div class="card"><div class="ic">🏛️</div><h3>${j}</h3><small>সব বিষয় থেকে মিক্স</small><button class="btn" onclick="startMix('${j}')">শুরু করো</button></div>`).join("");
+}
+function filterCards(){
+  const t=document.getElementById("search").value.trim();
+  document.querySelectorAll(".card").forEach(c=>{
+    c.style.display=c.innerText.includes(t)?"":"none";
+  });
+}
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
+function startSubject(s){begin(s+" পরীক্ষা",shuffle(DB[s]).slice(0,10))}
+function startMix(n){
+  let all=[];Object.values(DB).forEach(a=>all=all.concat(a));
+  begin(n+" পরীক্ষা",shuffle(all).slice(0,10));
+}
+function begin(title,qs){
+  current=qs.map(q=>({...q,sel:-1}));
+  document.getElementById("home").style.display="none";
+  document.getElementById("quiz").style.display="block";
+  document.getElementById("qtitle").innerText=title;
+  document.getElementById("result").innerText="";
+  document.getElementById("submitBtn").style.display="";
+  drawQ();window.scrollTo(0,0);
+}
+function drawQ(){
+  document.getElementById("qlist").innerHTML=current.map((q,i)=>
+   `<div class="q"><p>${i+1}. ${q.q}</p>`+q.o.map((o,j)=>
+   `<label class="opt" id="o${i}_${j}" onclick="pick(${i},${j})">${["ক","খ","গ","ঘ"][j]}. ${o}</label>`).join("")+`</div>`).join("");
+}
+function pick(i,j){
+  if(document.getElementById("submitBtn").style.display==="none")return;
+  current[i].sel=j;
+  for(let k=0;k<4;k++)document.getElementById(`o${i}_${k}`).classList.toggle("sel",k===j);
+}
+function submitQuiz(){
+  let score=0;
+  current.forEach((q,i)=>{
+    if(q.sel===q.a)score++;
+    document.getElementById(`o${i}_${q.a}`).classList.add("right");
+    if(q.sel!==-1&&q.sel!==q.a)document.getElementById(`o${i}_${q.sel}`).classList.add("wrong");
+  });
+  document.getElementById("result").innerText=`তোমার স্কোর: ${score} / ${current.length}`;
+  document.getElementById("submitBtn").style.display="none";
+}
+function goHome(){
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("home").style.display="block";
+}
+render();
+</script>
 </body>
 </html>
