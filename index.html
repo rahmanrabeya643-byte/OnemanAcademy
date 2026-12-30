@@ -5,54 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ওয়ান ম্যান একাডেমি</title>
 <meta name="description" content="ওয়ান ম্যান একাডেমি: বিসিএস সিলেবাসভিত্তিক টপিক ও চাকরির পরীক্ষার কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans Bengali',Arial,sans-serif}
-body{background:#f4f8fb;color:#223}
-header{background:#fff;padding:14px 24px;box-shadow:0 1px 6px #0002;font-size:22px;font-weight:bold;color:#1b6ca8;cursor:pointer}
-.hero{background:linear-gradient(135deg,#1b6ca8,#3aa0c9);color:#fff;text-align:center;padding:50px 16px}
-.hero h1{font-size:28px;margin-bottom:10px}
-.hero p{margin-bottom:20px}
-.hero input{width:min(420px,80%);padding:12px;border:0;border-radius:6px 0 0 6px;font-size:16px}
-.hero button{padding:12px 18px;border:0;background:#f4a83a;color:#fff;border-radius:0 6px 6px 0;font-size:16px;cursor:pointer}
-section{max-width:1000px;margin:30px auto;padding:0 16px}
-h2{margin-bottom:16px;color:#1b6ca8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.card{background:#fff;border-radius:10px;padding:20px;text-align:center;box-shadow:0 2px 8px #0001}
-.card .ic{font-size:36px}
-.card h3{margin:8px 0 4px}
-.card small{color:#777;display:block;margin-bottom:12px}
-.btn{background:#1b6ca8;color:#fff;border:0;padding:8px 18px;border-radius:6px;cursor:pointer;font-size:15px}
-.btn:hover{background:#14507d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fbf7f4;color:#2a141b;font:16px/1.6 'Hind Siliguri',sans-serif}
+h1,h2,header{font-family:'Tiro Bangla',serif;font-weight:400}
+header{background:#4a0f22;color:#fff;padding:14px 24px;font-size:22px;cursor:pointer}
+.hero{background:#4a0f22;color:#fff;padding:48px 20px 56px}
+.wrap{max-width:1000px;margin:auto}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.35;max-width:18em}
+.hero p{margin:14px 0 24px;color:#ebcfd6}
+.btn,.hero button{background:#4a0f22;color:#fff;border:0;border-radius:8px;padding:10px 20px;font:500 15px 'Hind Siliguri',sans-serif;cursor:pointer}
+.hero button{background:#c99a45;color:#2a141b;margin:0 8px 8px 0}
+.hero input{display:block;width:min(420px,100%);padding:12px;border:0;border-radius:8px;margin-top:20px;font:inherit}
+.notice{background:#f7ead0;border-bottom:1px solid #c99a45;padding:12px 20px;text-align:center}
+section{max-width:1000px;margin:44px auto;padding:0 16px}
+h2{font-size:28px;margin-bottom:16px}
+.map{display:flex;flex-wrap:wrap;gap:4px}
+.map button{flex-basis:130px;min-height:96px;border:0;border-radius:6px;background:#4a0f22;color:#fff;padding:12px;text-align:left;font:14px 'Hind Siliguri',sans-serif;cursor:pointer}
+.map b{display:block;font-size:30px;color:#ebc77e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #ecdee1;border-radius:14px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.card:hover{border-color:#c99a45}
+.card .ic{font-size:30px}.card small{color:#75606a;flex:1}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px}
+.feat div{border-top:2px solid #4a0f22;padding:14px 0 20px}
+details{border-bottom:1px solid #ecdee1;padding:14px 0}summary{cursor:pointer;font-weight:500}
 #quiz{display:none}
-.q{background:#fff;border-radius:10px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px #0001}
-.q p{font-weight:bold;margin-bottom:10px}
-.opt{display:block;padding:9px 12px;margin:6px 0;border:1px solid #ccd;border-radius:6px;cursor:pointer}
-.opt:hover{background:#eef6fb}
-.opt.sel{background:#d6ebf8;border-color:#1b6ca8}
-.opt.right{background:#c9f0cf;border-color:#2a9d3f}
-.opt.wrong{background:#f8d0d0;border-color:#c33}
-#result{font-size:20px;font-weight:bold;text-align:center;margin:16px 0;color:#1b6ca8}
-footer{text-align:center;padding:24px;color:#777}
+.q{background:#fff;border:1px solid #ecdee1;border-radius:12px;padding:18px;margin-bottom:14px}.q p{font-weight:700;margin-bottom:10px}
+.opt{display:block;padding:10px 12px;margin:6px 0;border:1px solid #dfcbd0;border-radius:8px;cursor:pointer}
+.opt.sel{background:#f7ead0;border-color:#c99a45}.opt.right{background:#d3f0d8;border-color:#2a8d45}.opt.wrong{background:#f8d5d5;border-color:#b83a3a}
+#result{font-size:20px;font-weight:700;text-align:center;margin:16px 0}
+footer{background:#4a0f22;color:#ebcfd6;text-align:center;padding:28px;margin-top:56px}
 </style>
 </head>
 <body>
 <header onclick="goHome()">📘 ওয়ান ম্যান একাডেমি</header>
 
 <div id="home">
-  <div class="hero">
-    <h1>প্রতিদিন প্র্যাকটিস করো, চাকরির প্রস্তুতি এগিয়ে রাখো</h1>
-    <p>বিসিএস ও সরকারি সকল প্রকার চাকরির পরীক্ষার সহজ সমাধান</p>
-    <input id="search" placeholder="পরীক্ষা বা বিষয় খোঁজো" oninput="filterCards()">
-    <button onclick="filterCards()">খোঁজো</button>
-  </div>
-  <section>
-    <h2>বিষয়ভিত্তিক পরীক্ষা</h2>
-    <div class="grid" id="subjects"></div>
-  </section>
-  <section>
-    <h2>চাকরির পরীক্ষা</h2>
-    <div class="grid" id="jobs"></div>
-  </section>
+<div class="notice">৫২তম বিশেষ বিসিএস: আবেদন ১০–৩১ জানুয়ারি ২০২৭। <b id="days"></b></div>
+<div class="hero"><div class="wrap">
+<h1>বিসিএস ও NTRCA প্রস্তুতি, টপিক ধরে ধরে</h1>
+<p>বিষয় বেছে নাও, প্রশ্নের উত্তর দাও, ভুলগুলো সঙ্গে সঙ্গে দেখে নাও।</p>
+<button onclick="startMix('ডেমো')">ফ্রি ডেমো পরীক্ষা দাও</button>
+<button onclick="document.getElementById('subjects').scrollIntoView()">বিষয় দেখো</button>
+<input id="search" placeholder="বিষয় খোঁজো" oninput="filterCards()">
+</div></div>
+<section><h2>প্রিলিমিনারির ২০০ নম্বর কোথায় কত</h2><div class="map" id="map"></div></section>
+<section><h2>বিষয়ভিত্তিক প্রস্তুতি</h2><div class="grid" id="subjects"></div></section>
+<section><h2>মডেল টেস্ট</h2><div class="grid" id="jobs"></div></section>
+<section><h2>যা যা পাবে</h2><div class="feat">
+<div><b>সিলেবাসভিত্তিক টপিক</b><br>প্রতিটি বিষয় টপিকে ভাগ করা।</div>
+<div><b>সময় ধরে পরীক্ষা</b><br>মডেল টেস্টে টাইমার চলে।</div>
+<div><b>নেগেটিভ মার্কিং</b><br>বিসিএস ও ডেমো টেস্টে ভুল উত্তরে ০.৫ কাটা যায়।</div>
+<div><b>তাৎক্ষণিক ফলাফল</b><br>জমা দিলেই সঠিক ও ভুল উত্তর দেখা যায়।</div></div></section>
+<section><h2>সাধারণ প্রশ্ন</h2>
+<details><summary>পরীক্ষা দিতে অ্যাকাউন্ট লাগে?</summary>না, সরাসরি পরীক্ষা দেওয়া যায়।</details>
+<details><summary>আমার স্কোর কি সেভ থাকে?</summary>না, পেজ রিফ্রেশ করলে স্কোর মুছে যায়।</details>
+<details><summary>বিসিএস প্রিলিমিনারি কত নম্বরের?</summary>২০০ নম্বরের, সময় ২ ঘণ্টা।</details></section>
 </div>
 
 <section id="nav" style="display:none">
@@ -63,6 +73,7 @@ footer{text-align:center;padding:24px;color:#777}
 
 <section id="quiz">
   <h2 id="qtitle"></h2>
+  <p id="timer" style="position:sticky;top:0;background:#fbf7f4;padding:8px 0;font-weight:bold"></p>
   <div id="qlist"></div>
   <div id="result"></div>
   <button class="btn" id="submitBtn" onclick="submitQuiz()">জমা দাও</button>
@@ -164,15 +175,16 @@ function subList(){
  $("nlist").innerHTML=SUB.map((t,n)=>card("📌",t[0],(t.length-2)+"টি প্রশ্ন",`begin(SUB[${n}][0],qs(SUB[${n}]),subList)`)).join("");
  $("nback").onclick=()=>syllabus(0);show("nav");
 }
-const JOBS=["বিসিএস","প্রাথমিক শিক্ষক","সরকারি চাকরি (সব বিষয়)"],NAMES=Object.keys(S);
-let current=[],back=goHome;
+const JOBS=["বিসিএস","NTRCA"],NAMES=Object.keys(S);
+let current=[],back=goHome,clock=null,exam=false;
 const $=id=>document.getElementById(id);
 function card(ic,title,sub,fn){return `<div class="card"><div class="ic">${ic}</div><h3>${title}</h3><small>${sub}</small><button class="btn" onclick="${fn}">শুরু করো</button></div>`}
 function qs(t){return t.slice(2).map(x=>{const [q,r,...w]=x.split("|"),o=shuffle([r,...w]);return {q,o,a:o.indexOf(r)}})}
-function show(id){["home","nav","quiz"].forEach(v=>$(v).style.display=v===id?"block":"none");window.scrollTo(0,0)}
+function show(id){if(id!=="quiz")clearInterval(clock);["home","nav","quiz"].forEach(v=>$(v).style.display=v===id?"block":"none");window.scrollTo(0,0)}
 function render(){
  $("subjects").innerHTML=NAMES.map((s,i)=>card(S[s][0],s,S[s][1].length+"টি টপিক",`choose(${i})`)).join("");
  $("jobs").innerHTML=JOBS.map(j=>card("🏛️",j,"সব বিষয় থেকে মিক্স",`startMix('${j}')`)).join("");
+ $("jobs").innerHTML=card("⏱️","ফ্রি ডেমো পরীক্ষা","২০টি প্রশ্ন, ১৫ মিনিট","startMix('ডেমো')")+$("jobs").innerHTML;
 }
 function choose(i){
  $("ntitle").innerText=NAMES[i];
@@ -186,11 +198,16 @@ function syllabus(i){
 }
 function topic(i,k){if(i===0&&k===0)return subList();const t=S[NAMES[i]][1][k];begin(t[0],qs(t),()=>syllabus(i))}
 function allJobs(i){begin(NAMES[i],shuffle(S[NAMES[i]][1].flatMap(qs)).slice(0,10),()=>choose(i))}
-function startMix(n){begin(n+" পরীক্ষা",shuffle(NAMES.flatMap(s=>S[s][1].flatMap(qs))).slice(0,10),goHome)}
+function startMix(n){
+ begin(n+" পরীক্ষা",shuffle(NAMES.filter((s,i)=>n!=="NTRCA"||[0,1,2,3,7].includes(i)).flatMap(s=>S[s][1].flatMap(qs))).slice(0,20),goHome);
+ exam=n!=="NTRCA";let left=current.length*45;
+ const tick=()=>{$("timer").innerText="বাকি সময়: "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0")+(exam?" | ভুল উত্তরে -০.৫":"");if(left--<=0)submitQuiz()};
+ tick();clock=setInterval(tick,1000);
+}
 function filterCards(){const t=$("search").value.trim().toLowerCase();document.querySelectorAll("#home .card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(t)?"":"none")}
 function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
 function begin(title,list,prev){
- back=prev;current=list.map(q=>({...q,sel:-1}));
+ back=prev;clearInterval(clock);exam=false;$("timer").innerText="";current=list.map(q=>({...q,sel:-1}));
  $("qtitle").innerText=title;$("result").innerText=list.length?"":"এই টপিকে শিগগিরই প্রশ্ন যোগ হবে।";
  $("submitBtn").style.display=list.length?"":"none";
  drawQ();show("quiz");
@@ -206,16 +223,21 @@ function pick(i,j){
   for(let k=0;k<4;k++)document.getElementById(`o${i}_${k}`).classList.toggle("sel",k===j);
 }
 function submitQuiz(){
+  clearInterval(clock);
   let score=0;
   current.forEach((q,i)=>{
     if(q.sel===q.a)score++;
     document.getElementById(`o${i}_${q.a}`).classList.add("right");
     if(q.sel!==-1&&q.sel!==q.a)document.getElementById(`o${i}_${q.sel}`).classList.add("wrong");
   });
-  document.getElementById("result").innerText=`তোমার স্কোর: ${score} / ${current.length}`;
+  document.getElementById("result").innerText=`তোমার স্কোর: ${exam?score-0.5*current.filter(q=>q.sel!==-1&&q.sel!==q.a).length:score} / ${current.length} (সঠিক ${score}, ভুল ${current.filter(q=>q.sel!==-1&&q.sel!==q.a).length})`;
   document.getElementById("submitBtn").style.display="none";
 }
 function goHome(){show("home")}
+const MARKS=[30,30,25,25,10,15,15,20,15,15];
+$("map").innerHTML=NAMES.map((s,i)=>`<button style="flex-grow:${MARKS[i]}" onclick="choose(${i})"><b>${MARKS[i].toLocaleString("bn-BD")}</b>${s}</button>`).join("");
+const d=Math.ceil((new Date("2027-01-31T18:00:00+06:00")-Date.now())/864e5);
+$("days").innerText=d>0?"শেষ হতে "+d.toLocaleString("bn-BD")+" দিন বাকি":"আবেদনের সময় শেষ";
 render();
 </script>
 </body>
