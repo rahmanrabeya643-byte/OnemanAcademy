@@ -1,0 +1,30 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fbf7f4;color:#2a141b;font:16px/1.6 'Hind Siliguri',sans-serif}
+h1,h2,header{font-family:'Tiro Bangla',serif;font-weight:400}
+header{background:#4a0f22;color:#fff;padding:14px 24px;font-size:22px;cursor:pointer}
+.hero{background:#4a0f22;color:#fff;padding:48px 20px 56px}
+.wrap{max-width:1000px;margin:auto}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.35;max-width:18em}
+.hero p{margin:14px 0 24px;color:#ebcfd6}
+.btn,.hero button{background:#4a0f22;color:#fff;border:0;border-radius:8px;padding:10px 20px;font:500 15px 'Hind Siliguri',sans-serif;cursor:pointer}
+.hero button{background:#c99a45;color:#2a141b;margin:0 8px 8px 0}
+.hero input{display:block;width:min(420px,100%);padding:12px;border:0;border-radius:8px;margin-top:20px;font:inherit}
+.notice{background:#f7ead0;border-bottom:1px solid #c99a45;padding:12px 20px;text-align:center}
+section{max-width:1000px;margin:44px auto;padding:0 16px}
+h2{font-size:28px;margin-bottom:16px}
+.map{display:flex;flex-wrap:wrap;gap:4px}
+.map button{flex-basis:130px;min-height:96px;border:0;border-radius:6px;background:#4a0f22;color:#fff;padding:12px;text-align:left;font:14px 'Hind Siliguri',sans-serif;cursor:pointer}
+.map b{display:block;font-size:30px;color:#ebc77e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #ecdee1;border-radius:14px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.card:hover{border-color:#c99a45}
+.card .ic{font-size:30px}.card small{color:#75606a;flex:1}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px}
+.feat div{border-top:2px solid #4a0f22;padding:14px 0 20px}
+details{border-bottom:1px solid #ecdee1;padding:14px 0}summary{cursor:pointer;font-weight:500}
+#quiz{display:none}
+.q{background:#fff;border:1px solid #ecdee1;border-radius:12px;padding:18px;margin-bottom:14px}.q p{font-weight:700;margin-bottom:10px}
+.opt{display:block;padding:10px 12px;margin:6px 0;border:1px solid #dfcbd0;border-radius:8px;cursor:pointer}
+.opt.sel{background:#f7ead0;border-color:#c99a45}.opt.right{background:#d3f0d8;border-color:#2a8d45}.opt.wrong{background:#f8d5d5;border-color:#b83a3a}
+#result{font-size:20px;font-weight:700;text-align:center;margin:16px 0}
+footer{background:#4a0f22;color:#ebcfd6;text-align:center;padding:28px;margin-top:56px}
