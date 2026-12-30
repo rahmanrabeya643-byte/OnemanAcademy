@@ -41,11 +41,11 @@ footer{background:#4a0f22;color:#ebcfd6;text-align:center;padding:28px;margin-to
 </head>
 <body>
 <header onclick="goHome()">📘 ওয়ান ম্যান একাডেমি</header>
-
+ 
 <div id="home">
 <div class="notice">৫২তম বিশেষ বিসিএস: আবেদন ১০–৩১ জানুয়ারি ২০২৭। <b id="days"></b></div>
 <div class="hero"><div class="wrap">
-<h1>বিসিএস ও NTRCA প্রস্তুতি, টপিক ধরে ধরে</h1>
+<h1>বিসিএস, NTRCA ও সকল সরকারি চাকরির প্রস্তুতি</h1>
 <p>বিষয় বেছে নাও, প্রশ্নের উত্তর দাও, ভুলগুলো সঙ্গে সঙ্গে দেখে নাও।</p>
 <button onclick="startMix('ডেমো')">ফ্রি ডেমো পরীক্ষা দাও</button>
 <button onclick="document.getElementById('subjects').scrollIntoView()">বিষয় দেখো</button>
@@ -64,13 +64,13 @@ footer{background:#4a0f22;color:#ebcfd6;text-align:center;padding:28px;margin-to
 <details><summary>আমার স্কোর কি সেভ থাকে?</summary>না, পেজ রিফ্রেশ করলে স্কোর মুছে যায়।</details>
 <details><summary>বিসিএস প্রিলিমিনারি কত নম্বরের?</summary>২০০ নম্বরের, সময় ২ ঘণ্টা।</details></section>
 </div>
-
+ 
 <section id="nav" style="display:none">
   <h2 id="ntitle"></h2>
   <div class="grid" id="nlist"></div>
   <p style="margin-top:16px"><button class="btn" id="nback">পেছনে যাও</button></p>
 </section>
-
+ 
 <section id="quiz">
   <h2 id="qtitle"></h2>
   <p id="timer" style="position:sticky;top:0;background:#fbf7f4;padding:8px 0;font-weight:bold"></p>
@@ -79,9 +79,9 @@ footer{background:#4a0f22;color:#ebcfd6;text-align:center;padding:28px;margin-to
   <button class="btn" id="submitBtn" onclick="submitQuiz()">জমা দাও</button>
   <button class="btn" onclick="back()">পেছনে যাও</button>
 </section>
-
+ 
 <footer>© ওয়ান ম্যান একাডেমি</footer>
-
+ 
 <script>
 // বিষয়: [আইকন, [[টপিক, নম্বর, "প্রশ্ন|সঠিক|ভুল|ভুল|ভুল", ...]]]
 const S={
@@ -175,7 +175,7 @@ function subList(){
  $("nlist").innerHTML=SUB.map((t,n)=>card("📌",t[0],(t.length-2)+"টি প্রশ্ন",`begin(SUB[${n}][0],qs(SUB[${n}]),subList)`)).join("");
  $("nback").onclick=()=>syllabus(0);show("nav");
 }
-const JOBS=["বিসিএস","NTRCA"],NAMES=Object.keys(S);
+const JOBS=["বিসিএস","NTRCA","সকল সরকারি চাকরি"],NAMES=Object.keys(S);
 let current=[],back=goHome,clock=null,exam=false;
 const $=id=>document.getElementById(id);
 function card(ic,title,sub,fn){return `<div class="card"><div class="ic">${ic}</div><h3>${title}</h3><small>${sub}</small><button class="btn" onclick="${fn}">শুরু করো</button></div>`}
@@ -200,7 +200,7 @@ function topic(i,k){if(i===0&&k===0)return subList();const t=S[NAMES[i]][1][k];b
 function allJobs(i){begin(NAMES[i],shuffle(S[NAMES[i]][1].flatMap(qs)).slice(0,10),()=>choose(i))}
 function startMix(n){
  begin(n+" পরীক্ষা",shuffle(NAMES.filter((s,i)=>n!=="NTRCA"||[0,1,2,3,7].includes(i)).flatMap(s=>S[s][1].flatMap(qs))).slice(0,20),goHome);
- exam=n!=="NTRCA";let left=current.length*45;
+ exam=n==="বিসিএস"||n==="ডেমো";let left=current.length*45;
  const tick=()=>{$("timer").innerText="বাকি সময়: "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0")+(exam?" | ভুল উত্তরে -০.৫":"");if(left--<=0)submitQuiz()};
  tick();clock=setInterval(tick,1000);
 }
@@ -242,3 +242,4 @@ render();
 </script>
 </body>
 </html>
+ 
