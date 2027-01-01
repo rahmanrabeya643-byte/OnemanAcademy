@@ -23,6 +23,9 @@ async function model(name,dir,negative){
  begin(name,shuffle(q).slice(0,20),goHome);exam=negative;let left=current.length*45;
  const tick=()=>{$("timer").innerText="বাকি সময়: "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0")+(exam?" | ভুল উত্তরে -০.৫":"");if(left--<=0)submitQuiz()};
  tick();clock=setInterval(tick,1000)}
+const SUBS=[["bangla", "বাংলা"], ["english", "English"], ["bangladesh", "বাংলাদেশ বিষয়াবলি"], ["international", "আন্তর্জাতিক বিষয়াবলি"], ["geography", "ভূগোল, পরিবেশ ও দুর্যোগ"], ["science", "সাধারণ বিজ্ঞান"], ["computer", "কম্পিউটার ও তথ্যপ্রযুক্তি"], ["math", "গাণিতিক যুক্তি"], ["mental-ability", "মানসিক দক্ষতা"], ["ethics", "নৈতিকতা ও সুশাসন"]];
+function prevList(){list("বিগত বছরের প্রশ্ন",PREV.map(p=>card(p[1],"বিষয় বেছে নাও",()=>prevSubjects(p))).join(""),goHome)}
+function prevSubjects(p){list(p[1],SUBS.map(s=>card(s[1],"প্রশ্ন দেখো",()=>load("previous-questions/"+p[0]+"/"+s[0]).then(q=>begin(p[1]+": "+s[1],q,()=>prevSubjects(p))))).join(""),prevList)}
 function startMix(){model("ডেমো পরীক্ষা","bcs",true)}
 function begin(title,qs,prev){clearInterval(clock);exam=false;back=prev;current=qs.map(q=>({...q,sel:-1}));
  $("qtitle").innerText=title;$("timer").innerText="";$("result").innerText=qs.length?"":"শিগগিরই প্রশ্ন যোগ হবে।";
@@ -36,6 +39,6 @@ function submitQuiz(){clearInterval(clock);const ok=current.filter(q=>q.sel===q.
 function filterCards(){const t=$("search").value.trim().toLowerCase();document.querySelectorAll("#subjects .card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(t)?"":"none")}
 $("map").innerHTML=T.map((t,i)=>`<button style="flex-grow:${MARKS[i]}" onclick="choose(T[${i}])"><b>${bn(MARKS[i])}</b>${t[1]}</button>`).join("");
 $("subjects").innerHTML=T.map(t=>card(t[1],"বিসিএস ও সকল চাকরি",()=>choose(t))).join("");
-$("jobs").innerHTML=card("ফ্রি ডেমো পরীক্ষা","২০টি পর্যন্ত প্রশ্ন",startMix)+card("বিসিএস মডেল টেস্ট","নেগেটিভ মার্কিং সহ",()=>model("বিসিএস মডেল টেস্ট","bcs",true))+card("সকল চাকরি মডেল টেস্ট","সব বিষয় মিক্স",()=>model("সকল চাকরি মডেল টেস্ট","all-jobs",false))+card("বিগত বছরের প্রশ্ন","৩৫তম থেকে ৫০তম বিসিএস",()=>list("বিগত বছরের প্রশ্ন",PREV.map(p=>card(p[1],"প্রশ্ন দেখো",()=>load("previous-questions/"+p[0]).then(q=>begin(p[1],q,goHome)))).join(""),goHome));
+$("jobs").innerHTML=card("ফ্রি ডেমো পরীক্ষা","২০টি পর্যন্ত প্রশ্ন",startMix)+card("বিসিএস মডেল টেস্ট","নেগেটিভ মার্কিং সহ",()=>model("বিসিএস মডেল টেস্ট","bcs",true))+card("সকল চাকরি মডেল টেস্ট","সব বিষয় মিক্স",()=>model("সকল চাকরি মডেল টেস্ট","all-jobs",false))+card("বিগত বছরের প্রশ্ন","৩৫তম থেকে ৫০তম বিসিএস",prevList);
 const d=Math.ceil((new Date("2027-01-31T18:00:00+06:00")-Date.now())/864e5);
 $("days").innerText=d>0?"শেষ হতে "+bn(d)+" দিন বাকি":"আবেদনের সময় শেষ";
